@@ -1,0 +1,25 @@
+// LeetCode: Maximum Alternating Sum of Squares
+// URL: https://leetcode.com/problems/maximum-alternating-sum-of-squares/
+// Difficulty: Medium
+// Synced by CodeSync AI
+class Solution {
+    public long maxAlternatingSum(int[] nums) {
+        long sum=0;
+        int n=nums.length;
+        for(int i=0;i<n;i++)
+        {
+            nums[i]*=nums[i];
+        }
+        Arrays.sort(nums);
+        for(int i=0;i<n/2;i++)
+        {
+            sum-=nums[i];
+        }
+        for(int i=n/2;i<n;i++)
+        {
+            sum+=nums[i];
+        }
+        return sum;
+        
+    }
+}
